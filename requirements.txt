@@ -1,0 +1,8 @@
+google-genai
+python-dotenv
+pypdf
+sentence-transformers
+faiss-cpu
+numpy
+fastapi
+uvicorn

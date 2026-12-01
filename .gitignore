@@ -1,0 +1,22 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Conda / Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+
+# Vector database
+vectorstore/
+
+# Cache
+.cache/
+
+# OS
+.DS_Store
