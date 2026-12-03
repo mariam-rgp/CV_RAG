@@ -1,38 +1,33 @@
-from src.ingestion.document_loader import load_pdf
-from src.core.config import DATA_DIR
-
-from src.ingestion.chunker import chunk_documents
-from src.indexing.embeddings import load_embedding_model
-from src.indexing.vector_store import create_vector_store
+from src.core.config import VECTORSTORE_DIR
+from langchain_community.vectorstores import FAISS
 
 
-def build_index():
+def create_vector_store(chunks, embeddings):
+    vector_store = FAISS.from_documents(
+        documents=chunks,
+        embedding=embeddings
+    )
 
-    print("Loading PDF documents...")
+    VECTORSTORE_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
-    pdf_path = DATA_DIR / "Mariam_Ahmed_AI.pdf"
-    documents = load_pdf(pdf_path)
-
-    print(f"Number of documents: {len(documents)}")
-
-    print("Creating chunks...")
-
-    chunks = chunk_documents(documents)
-
-    print(f"Total chunks: {len(chunks)}")
-
-    print("Loading embedding model...")
-
-    embeddings = load_embedding_model()
-
-    print("Building FAISS vector store...")
-
-    vector_store = create_vector_store(chunks, embeddings)
-
-    print("Index built successfully!")
+    vector_store.save_local(str(VECTORSTORE_DIR))
 
     return vector_store
 
 
-if __name__ == "__main__":
-    build_index()
+def load_vector_store(embeddings):
+    if not VECTORSTORE_DIR.exists():
+        raise FileNotFoundError(
+            f"Vector store not found: {VECTORSTORE_DIR}"
+        )
+
+    vector_store = FAISS.load_local(
+        str(VECTORSTORE_DIR),
+        embeddings,
+        allow_dangerous_deserialization=True
+    )
+
+    return vector_store

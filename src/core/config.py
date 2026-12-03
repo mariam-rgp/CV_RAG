@@ -38,3 +38,7 @@ DEVICE = "cpu"
 
 # Vector Store settings
 VECTORSTORE_DIR = DATA_DIR / "vectorstore"
+
+# Retrieval
+TOP_K = 5
+USE_RERANKER = False

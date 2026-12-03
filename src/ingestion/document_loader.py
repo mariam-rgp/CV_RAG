@@ -32,10 +32,10 @@ def load_pdf(pdf_path: str):
     documents = []
 
     for page_number, page in enumerate(reader.pages, start=1):
-        text = (page.extract_text() or "").strip()
+        text = (page.extract_text() or "").replace("\xa0", " ").strip()
         links = extract_links(page)
 
-        # نحتفظ بالصفحة لو فيها نص أو لينكات
+        
         if text or links:
             documents.append(
                 {

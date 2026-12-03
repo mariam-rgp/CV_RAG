@@ -93,49 +93,45 @@ def chunk_documents(documents):
         all_links.setdefault(source, []).extend(doc.get("links", []))
 
     for source, links in all_links.items():
-        if links:
-            chunks.append(Document(
-                page_content="LINKS\n" + "\n".join(dict.fromkeys(links)),
-                metadata={"source": source, "section": "links",
-                          "chunk_id": len(chunks)},
-            ))
+        links = list(dict.fromkeys(links))
+        if not links:
+            continue
 
+        own = [c for c in chunks if c.metadata["source"] == source]
+        projects = [c for c in own if c.metadata["section"] == "projects"]
+        certs = [c for c in own if c.metadata["section"] == "certifications"]
 
-
-            projects = [c for c in chunks if c.metadata["section"] == "projects"]
-
-    for source, links in all_links.items():
-        for link in dict.fromkeys(links):
+        for link in links:
             if not link.startswith("http"):
                 continue
+
+            if "certificate" in link.lower():
+                if certs:
+                    certs[0].page_content += f"\nCertificate link: {link}"
+                continue
+
             slug = link.rstrip("/").split("/")[-1].lower()
             words = {w for w in re.split(r"[-_]", slug) if len(w) > 3}
-
-            scores = []
-            for chunk in projects:
-                if chunk.metadata["source"] != source:
-                    continue
-                title = chunk.page_content.split("\n")[1].lower()
-                scores.append((sum(w in title for w in words), chunk))
-
+            scores = [
+                (sum(w in c.page_content.split("\n")[1].lower() for w in words), c)
+                for c in projects
+            ]
             if scores:
                 score, best = max(scores, key=lambda s: s[0])
                 if score > 0:
                     best.page_content += f"\nLink: {link}"
-    for source, links in all_links.items():
-        for link in dict.fromkeys(links):
-            if "certificate" not in link.lower():
-                continue
-            for chunk in chunks:
-                if (chunk.metadata["source"] == source
-                        and chunk.metadata["section"] == "certifications"):
-                    chunk.page_content += f"\nCertificate link: {link}"
-                    break                
 
+        chunks.append(Document(
+            page_content="LINKS\n" + "\n".join(links),
+            metadata={"source": source, "section": "links"},
+        ))
 
-                    
-                    
+    # chunk_id فريد لكل ملف
+    counts = {}
+    for chunk in chunks:
+        source = chunk.metadata["source"]
+        n = counts.get(source, 0)
+        chunk.metadata["chunk_id"] = f"{source}:{n}"
+        counts[source] = n + 1
 
-
-                    
     return chunks
