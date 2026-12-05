@@ -1,19 +1,30 @@
 
-from src.ingestion.document_loader import load_pdf
-from src.core.config import DATA_DIR, UPLOAD_DIR
+from src.core.config import DATA_DIR
+from src.pipeline import RAGPipeline, langfuse
 
 
 def main():
-
     pdf_path = DATA_DIR / "Mariam_Ahmed_AI.pdf"
+    rag = RAGPipeline(pdf_path)
 
-   
-    documents = load_pdf(pdf_path)
+    try:
+        while True:
+            query = input("\nAsk me (or exit): ").strip()
+            if query.lower() == "exit":
+                break
+            if not query:
+                continue
 
-    print(f"Number of documents: {len(documents)}")
+            try:
+                answer, sources = rag.ask(query)
+            except Exception as error:
+                print("Error:", error)
+                continue
 
-    if documents:
-        print(documents[0])
+            print("\nAnswer:", answer)
+            print("Sources:", ", ".join(sources))
+    finally:
+        langfuse.flush()
 
 
 if __name__ == "__main__":
