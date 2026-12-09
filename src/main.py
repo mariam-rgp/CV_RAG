@@ -1,30 +1,8 @@
-
-from src.core.config import DATA_DIR
-from src.pipeline import RAGPipeline, langfuse
+import uvicorn
 
 
 def main():
-    pdf_path = DATA_DIR / "Mariam_Ahmed_AI.pdf"
-    rag = RAGPipeline(pdf_path)
-
-    try:
-        while True:
-            query = input("\nAsk me (or exit): ").strip()
-            if query.lower() == "exit":
-                break
-            if not query:
-                continue
-
-            try:
-                answer, sources = rag.ask(query)
-            except Exception as error:
-                print("Error:", error)
-                continue
-
-            print("\nAnswer:", answer)
-            print("Sources:", ", ".join(sources))
-    finally:
-        langfuse.flush()
+    uvicorn.run("src.api.app:app", host="127.0.0.1", port=8000)
 
 
 if __name__ == "__main__":

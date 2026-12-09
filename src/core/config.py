@@ -13,6 +13,7 @@ UPLOAD_DIR = DATA_DIR / "uploads"
 
 # Create upload directory if it doesn't exist
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+MAX_UPLOAD_MB = 5
 
 
 # Gemini Configuration
