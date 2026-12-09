@@ -72,7 +72,7 @@ Python 3.11, pypdf, LangChain (text splitters, HuggingFace embeddings, FAISS), s
    ```
 4. Check `src/core/config.py` for `EMBEDDING_MODEL`, `DEVICE`, `DATA_DIR`, `UPLOAD_DIR`, `VECTORSTORE_DIR` and `MAX_UPLOAD_MB`.
 
-Never commit `.env`, the CVs or the vector store. They are listed in `.gitignore`.
+
 
 ## Run
 
