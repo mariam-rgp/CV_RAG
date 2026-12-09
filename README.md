@@ -138,3 +138,8 @@ Next
 -Persistent storage: save each CV and its index on disk under its cv_id, reload them when the server starts, and add an endpoint to delete a CV.
 -CV-bound chunks: add a SHA-256 hash to every chunk (built from the CV id, chunk id and text), and check before generation that every chunk belongs to the requested CV.
 - Duplicate upload detection: hash the uploaded file and reuse the existing CV when the same file is uploaded again.
+
+
+🎥 Demo:
+https://drive.google.com/file/d/16B-F3wvaXwB3vKf7F8uhDbKCSErLgYu1/view?usp=drive_link
+
