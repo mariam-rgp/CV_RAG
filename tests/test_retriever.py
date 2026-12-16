@@ -21,7 +21,7 @@ while True:
     if not query:
         continue
 
-    results = retriever.search(query, k=3)
+    results = retriever.search(query, k=10)
 
     for rank, (chunk, score) in enumerate(results, 1):
         meta = chunk.metadata

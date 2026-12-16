@@ -1,5 +1,8 @@
 from pathlib import Path
+
 from pypdf import PdfReader
+
+from src.ingestion.hashing import make_cv_id, sha256_file
 
 
 def extract_links(page):
@@ -18,7 +21,7 @@ def extract_links(page):
     return links
 
 
-def load_pdf(pdf_path: str):
+def load_pdf(pdf_path, cv_id=None, filename=None):
     pdf_path = Path(pdf_path)
 
     if not pdf_path.exists():
@@ -27,7 +30,12 @@ def load_pdf(pdf_path: str):
     if pdf_path.suffix.lower() != ".pdf":
         raise ValueError("The file must be a PDF.")
 
+    cv_id = cv_id or make_cv_id(sha256_file(pdf_path))
+    source = filename or pdf_path.name
+
     reader = PdfReader(str(pdf_path))
+    if reader.is_encrypted:
+        raise ValueError("The PDF is password protected.")
 
     documents = []
 
@@ -42,10 +50,29 @@ def load_pdf(pdf_path: str):
                     "text": text,
                     "links": links,
                     "metadata": {
-                        "source": pdf_path.name,
+                        "cv_id": cv_id,
+                        "source": source,
                         "page": page_number,
                     },
                 }
             )
 
     return documents
+
+
+def load_pdfs(files):
+    """files: قايمة من {"path": ..., "cv_id": ..., "filename": ...}"""
+    documents, failed = [], []
+
+    for item in files:
+        try:
+            documents.extend(
+                load_pdf(item["path"], item.get("cv_id"), item.get("filename"))
+            )
+        except Exception as error:
+            failed.append({
+                "filename": item.get("filename") or str(item["path"]),
+                "detail": str(error),
+            })
+
+    return documents, failed

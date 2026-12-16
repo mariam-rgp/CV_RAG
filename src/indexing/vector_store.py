@@ -3,14 +3,15 @@ from langchain_community.vectorstores import FAISS
 from src.core.config import VECTORSTORE_DIR
 
 
-def create_vector_store(chunks, embeddings):
+def create_vector_store(chunks, embeddings, save=True):
     vector_store = FAISS.from_documents(
         documents=chunks,
         embedding=embeddings
     )
 
-    VECTORSTORE_DIR.mkdir(parents=True, exist_ok=True)
-    vector_store.save_local(str(VECTORSTORE_DIR))
+    if save:
+        VECTORSTORE_DIR.mkdir(parents=True, exist_ok=True)
+        vector_store.save_local(str(VECTORSTORE_DIR))
 
     return vector_store
 

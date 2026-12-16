@@ -20,3 +20,9 @@ vectorstore/
 
 # OS
 .DS_Store
+
+# Personal CVs and uploaded documents
+data/uploads/
+data/vectorstore/
+data/*.pdf
+data/*.pdf:Zone.Identifier
