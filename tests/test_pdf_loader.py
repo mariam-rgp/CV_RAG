@@ -1,6 +1,6 @@
 from src.ingestion.document_loader import load_pdf
 
-pdf_path = "/home/mariam/Projects/CV_RAG/data/Mariam_Ahmed_AI.pdf"
+pdf_path = "data/Mariam_Ahmed_AI.pdf"
 
 documents = load_pdf(pdf_path)
 for doc in documents:
