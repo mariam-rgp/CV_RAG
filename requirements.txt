@@ -29,3 +29,14 @@ fastapi==0.165.0
 uvicorn==0.55.0
 python-multipart==0.0.34
 
+
+# LangChain integrations
+langchain-community==0.4.2
+langchain-huggingface==1.3.0
+
+# Tracing for Gemini calls
+openinference-instrumentation-google-genai==1.6.7
+
+# UI
+requests==2.34.2
+streamlit==1.68.0
